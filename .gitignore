@@ -1,0 +1,20 @@
+# Environment secrets & local overrides
+.env
+*.env.local
+
+# B.L.A.S.T. intermediate scratch files
+.tmp/
+**/.tmp/
+
+# Python caches & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

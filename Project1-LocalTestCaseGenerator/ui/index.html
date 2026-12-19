@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local TestCase Generator — Ollama</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">TC</div>
+        <div>
+          <h1>Local TestCase Generator</h1>
+          <p class="subtitle">B.L.A.S.T. · Stored QA Template + Local Ollama</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="healthBadge" class="status-pill status-checking" title="Ollama server status">
+          <span class="status-dot"></span>
+          <span id="healthText">Checking Ollama...</span>
+        </div>
+
+        <label class="model-select-wrap" for="modelSelect">
+          <span class="control-label">Model</span>
+          <select id="modelSelect" aria-label="Select Ollama model">
+            <option value="llama3.2">llama3.2</option>
+          </select>
+        </label>
+
+        <button id="viewTemplateBtn" type="button" class="btn btn-secondary">
+          View Template
+        </button>
+        <button id="clearChatBtn" type="button" class="btn btn-ghost">
+          Clear Chat
+        </button>
+      </div>
+    </header>
+
+    <main id="chatStream" class="chat-stream" aria-live="polite">
+      <section id="welcomeState" class="welcome-card">
+        <div class="welcome-badge">Local LLM · Zero Cloud</div>
+        <h2>Describe a feature, user story, or acceptance criteria</h2>
+        <p>
+          Your input is injected into the stored QA template
+          (<code>architecture/templates/testcase_template.md</code>) and processed locally by Ollama
+          into schema-validated Functional, Negative, Edge Case, and Boundary test cases.
+        </p>
+
+        <div class="quick-prompts">
+          <span class="quick-label">Try an example:</span>
+          <button
+            type="button"
+            class="chip"
+            data-prompt="User login page with email and password, Show/Hide password toggle, Forgot Password link, and temporary account lockout for 15 minutes after 5 consecutive failed attempts."
+          >
+            Login + 5-attempt lockout
+          </button>
+          <button
+            type="button"
+            class="chip"
+            data-prompt="Password reset flow where user enters registered email, receives a one-time link valid for 15 minutes, and sets a new password requiring at least 12 characters, 1 uppercase, 1 number, and 1 special character."
+          >
+            Password reset with 15m expiry
+          </button>
+          <button
+            type="button"
+            class="chip"
+            data-prompt="E-commerce checkout promo code input that applies a percentage or flat discount to subtotal, rejects expired or already-used codes, and prevents negative order totals."
+          >
+            Checkout promo code rules
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="chatForm" class="composer-form">
+        <textarea
+          id="promptInput"
+          rows="2"
+          placeholder="Enter a feature description, user story, API endpoint, or acceptance criteria... (Enter to send, Shift+Enter for new line)"
+          required
+        ></textarea>
+        <div class="composer-actions">
+          <span id="composerHint" class="composer-hint">Press Enter to generate</span>
+          <button id="sendBtn" type="submit" class="btn btn-primary">
+            Generate Test Cases
+          </button>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Template Drawer / Modal -->
+  <div id="templateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="templateModalTitle">Stored Prompt Template</h2>
+          <p class="modal-sub"><code>architecture/templates/testcase_template.md</code></p>
+        </div>
+        <button id="closeTemplateBtn" type="button" class="btn btn-ghost">Close</button>
+      </div>
+      <pre id="templateContent" class="template-pre">Loading template...</pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
