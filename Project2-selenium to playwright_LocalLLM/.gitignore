@@ -1,0 +1,6 @@
+.env
+.tmp/
+.pytest_cache/
+__pycache__/
+*.pyc
+converted_tests/
